@@ -1,0 +1,11 @@
+<div class="analytics">
+      <h2>Analytics</h2>
+      <div class="cards">
+        @for (card of stats; track card.label) {
+          <div class="card">
+            <span class="label">{{ card.label }}</span>
+            <span class="value">{{ card.value }}</span>
+          </div>
+        }
+      </div>
+    </div>

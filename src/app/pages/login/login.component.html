@@ -1,0 +1,61 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.invalid]="email?.invalid && email?.touched"
+        />
+        @if (email?.touched && email?.hasError('required')) {
+          <span class="error">Email is required</span>
+        }
+        @if (email?.touched && email?.hasError('email')) {
+          <span class="error">Enter a valid email</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.invalid]="password?.invalid && password?.touched"
+        />
+        @if (password?.touched && password?.hasError('required')) {
+          <span class="error">Password is required</span>
+        }
+        @if (password?.touched && password?.hasError('minlength')) {
+          <span class="error">Minimum 4 characters</span>
+        }
+      </div>
+
+      @if (errorMsg()) {
+        <div class="error-banner">{{ errorMsg() }}</div>
+      }
+
+      @if (isLoading()) {
+        <div class="skeleton-btn"></div>
+      } @else {
+        <button type="submit" class="btn-submit">Sign In</button>
+      }
+
+    </form>
+
+    <div class="hint">
+      <strong>Admin:</strong> admin1&#64;test.com / admin123<br/>
+      <strong>User:</strong> user1&#64;test.com / user123
+    </div>
+
+  </div>
+</div>

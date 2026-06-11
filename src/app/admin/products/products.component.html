@@ -1,0 +1,57 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Products</h2>
+    <input
+      [formControl]="searchCtrl"
+      placeholder="Search products..."
+      class="search-input"
+    />
+  </div>
+
+  @if (loading()) {
+    <div class="skeleton-table">
+      @for (i of [1,2,3,4,5]; track i) {
+        <div class="skeleton-row"></div>
+      }
+    </div>
+  }
+
+  @if (!loading()) {
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products(); track trackById($index, product)) {
+          <tr>
+            <td><img [src]="product.thumbnail" [alt]="product.title" width="48" height="48"/></td>
+            <td>{{ product.title }}</td>
+            <td>${{ product.price }}</td>
+            <td>{{ product.category }}</td>
+            <td>
+              <span [class]="'badge ' + (product.stock > 20 ? 'in-stock' : product.stock > 0 ? 'low-stock' : 'out-stock')">
+                {{ product.stock }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-delete" (click)="delete(product.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button [disabled]="page() === 0" (click)="goToPage(page() - 1)">Prev</button>
+      <span>Page {{ page() + 1 }} of {{ totalPages() }}</span>
+      <button [disabled]="page() + 1 >= totalPages()" (click)="goToPage(page() + 1)">Next</button>
+    </div>
+  }
+</div>

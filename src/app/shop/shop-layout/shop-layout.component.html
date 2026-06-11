@@ -1,0 +1,18 @@
+ <div class="shop-shell">
+    <nav class="navbar">
+        <a routerLink="products" class="brand">Platform Shop</a>
+        <div class="nav-links">
+            <a routerLink="products" routerLinkActive="active">Products</a>
+            <a routerLink="cart" routerLinkActive="active" class="cart-link">
+                Cart
+                @if (cart.count() > 0) {
+                <span class="cart-badge">{{ cart.count() }}</span>
+                }
+            </a>
+            <button class="logout-btn" (click)="auth.logout()">Logout</button>
+        </div>
+    </nav>
+    <main class="shop-content">
+        <router-outlet />
+    </main>
+</div>

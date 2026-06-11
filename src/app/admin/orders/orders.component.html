@@ -1,0 +1,50 @@
+<div class="orders-layout">
+  <!-- Main table -->
+  <div class="orders-main">
+    <h2>Orders</h2>
+
+    <div class="filters">
+      @for (s of statuses; track s) {
+        <button
+          [class.active]="filter() === s"
+          (click)="setFilter(s)">
+          {{ s }}
+        </button>
+      }
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th><th>Customer</th>
+          <th>Status</th><th>Total</th><th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of filtered; track order.id) {
+          <tr (click)="select(order)" class="clickable">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer }}</td>
+            <td><span [class]="'badge ' + order.status">{{ order.status }}</span></td>
+            <td>${{ order.total }}</td>
+            <td>{{ order.date }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selected()) {
+    <div class="side-panel">
+      <button class="close-btn" (click)="closePanel()">✕</button>
+      <h3>{{ selected()!.id }}</h3>
+      <p><strong>Customer:</strong> {{ selected()!.customer }}</p>
+      <p><strong>Status:</strong>
+        <span [class]="'badge ' + selected()!.status">{{ selected()!.status }}</span>
+      </p>
+      <p><strong>Total:</strong> ${{ selected()!.total }}</p>
+      <p><strong>Items:</strong> {{ selected()!.items }}</p>
+      <p><strong>Date:</strong> {{ selected()!.date }}</p>
+    </div>
+  }
+</div>

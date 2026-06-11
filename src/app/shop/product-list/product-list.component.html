@@ -1,0 +1,38 @@
+<div class="list-page">
+  <div class="list-header">
+    <h2>Products</h2>
+    <input [formControl]="search" placeholder="Search..." class="search"/>
+  </div>
+
+  @if (loading()) {
+    <div class="grid">
+      @for (s of skeletons; track $index) {
+        <div class="skeleton-card">
+          <div class="sk-img"></div>
+          <div class="sk-line wide"></div>
+          <div class="sk-line narrow"></div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading()) {
+    <div class="grid">
+      @for (product of products(); track trackById($index, product)) {
+        <div class="card" (click)="goToDetail(product.id)">
+          <img [src]="product.thumbnail" [alt]="product.title"/>
+          <div class="card-body">
+            <h4>{{ product.title }}</h4>
+            <p class="category">{{ product.category }}</p>
+            <div class="card-footer">
+              <span class="price">${{ product.price }}</span>
+              <button class="btn-add" (click)="addToCart($event, product)">
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
